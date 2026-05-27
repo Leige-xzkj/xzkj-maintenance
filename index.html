@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小筑科技 - 网站维护通知</title>
+    <meta name="description" content="小筑科技官网域名维护中，2-3周后恢复正常访问。">
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --accent: #c8a96e;
+            --accent-light: #e8d5a8;
+            --text-light: #f5f5f0;
+            --text-muted: rgba(245, 245, 240, 0.7);
+            --bg-dark: #0e0e1a;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --border: rgba(200, 169, 110, 0.2);
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== Animated Background ===== */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(200, 169, 110, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200, 169, 110, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 169, 110, 0.06) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse-glow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+        }
+
+        /* ===== Main Container ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 820px;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            justify-content: center;
+        }
+
+        /* ===== Logo Area ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fade-in 1s ease 0.3s forwards;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text-zh {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 2px;
+        }
+
+        .logo-text-en {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* ===== Maintenance Badge ===== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(200, 169, 110, 0.12);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 0.4rem 1.2rem 0.4rem 0.9rem;
+            font-size: 0.8rem;
+            color: var(--accent-light);
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fade-in 1s ease 0.6s forwards;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f5a623;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* ===== Hero Content ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fade-in 1s ease 0.9s forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 300;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+            color: var(--accent-light);
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* ===== Timeline / Progress ===== */
+        .progress-section {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fade-in 1s ease 1.2s forwards;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-light);
+            box-shadow: 0 0 12px rgba(200, 169, 110, 0.5);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.8rem;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .progress-step.active .step-dot {
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(200, 169, 110, 0.4);
+        }
+
+        .step-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            transition: all 0.5s ease;
+        }
+
+        /* ===== Contact Cards ===== */
+        .contact-section {
+            width: 100%;
+            max-width: 600px;
+            opacity: 0;
+            animation: fade-in 1s ease 1.5s forwards;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .contact-card:hover {
+            background: rgba(200, 169, 110, 0.08);
+            border-color: rgba(200, 169, 110, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .contact-card .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .contact-card .label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-card .value {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .contact-card .value a {
+            color: var(--accent-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-card .value a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* ===== Bottom Info ===== */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            opacity: 0;
+            animation: fade-in 1s ease 1.8s forwards;
+        }
+
+        .footer p {
+            font-size: 0.75rem;
+            color: rgba(245, 245, 240, 0.3);
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+
+        .footer .tagline {
+            color: rgba(200, 169, 110, 0.4);
+            margin-top: 0.3rem;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fade-in {
+            to { opacity: 1; }
+        }
+
+        /* ===== Decorative Line ===== */
+        .divider {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+            opacity: 0.3;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+                justify-content: flex-start;
+                padding-top: 3rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Logo -->
+        <div class="logo">
+            <div class="logo-icon">筑</div>
+            <div class="logo-text">
+                <span class="logo-text-zh">小筑科技</span>
+                <span class="logo-text-en">Wuhan Xiaozhu Technology Co., Ltd.</span>
+            </div>
+        </div>
+
+        <!-- Badge -->
+        <div class="badge">
+            <span class="badge-dot"></span>
+            域名维护中 · 预计 2-3 周恢复
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <h1>网站正在<strong>升级维护</strong></h1>
+            <p>
+                为了更好地为您提供服务，我们正在进行域名系统升级与维护。
+                期间官网暂时无法访问，给您带来不便，敬请谅解。
+            </p>
+            <div class="divider"></div>
+            <p style="font-size:0.9rem; color:var(--accent-light);">
+                如有紧急需求，请通过下方方式联系我们
+            </p>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-label">
+                <span>维护开始</span>
+                <span id="progress-percent">维护中</span>
+                <span>预计恢复</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="progress-step active">
+                    <span class="step-dot"></span>
+                    准备
+                </div>
+                <div class="progress-step" id="step-maintain">
+                    <span class="step-dot"></span>
+                    维护中
+                </div>
+                <div class="progress-step" id="step-restore">
+                    <span class="step-dot"></span>
+                    恢复
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-section">
+            <h2>— 联系我们 —</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <span class="icon">📞</span>
+                    <div class="label">电话</div>
+                    <div class="value"><a href="tel:+8613900000000">请咨询您的对接人</a></div>
+                </div>
+                <div class="contact-card">
+                    <span class="icon">✉️</span>
+                    <div class="label">邮箱</div>
+                    <div class="value"><a href="mailto:contact@xzkj.space">contact@xzkj.space</a></div>
+                </div>
+                <div class="contact-card">
+                    <span class="icon">💬</span>
+                    <div class="label">微信</div>
+                    <div class="value">xzkj-space</div>
+                </div>
+                <div class="contact-card">
+                    <span class="icon">📍</span>
+                    <div class="label">总部</div>
+                    <div class="value">中国·武汉</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>武汉小筑科技有限公司</p>
+            <p class="tagline">设计赋能空间价值，品质构建多元场景</p>
+            <p style="margin-top:1rem;">www.xzkj.space</p>
+        </div>
+
+    </div>
+
+    <script>
+        // ===== Animated Progress Bar =====
+        (function() {
+            // Simulate progress over time
+            const updateInterval = 30000; // 30 seconds
+            const totalDuration = 18 * 24 * 60 * 60 * 1000; // 18 days as baseline for 2-3 weeks
+            const bar = document.getElementById('progress-bar');
+            const percentLabel = document.getElementById('progress-percent');
+            const stepMaintain = document.getElementById('step-maintain');
+            const stepRestore = document.getElementById('step-restore');
+
+            // Store start time
+            const storageKey = 'xzkj_maintenance_start';
+            let startTime = localStorage.getItem(storageKey);
+            if (!startTime) {
+                // Simulate: assume maintenance started 2 days ago for demo
+                const simulatedStart = Date.now() - (3 * 24 * 60 * 60 * 1000);
+                startTime = simulatedStart;
+                localStorage.setItem(storageKey, startTime);
+            } else {
+                startTime = parseInt(startTime, 10);
+            }
+
+            function updateProgress() {
+                const now = Date.now();
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / totalDuration, 1);
+                const percent = Math.round(progress * 100);
+                const clamped = Math.min(percent, 100);
+
+                bar.style.width = clamped + '%';
+
+                if (clamped < 100) {
+                    percentLabel.textContent = '维护中 · ' + clamped + '%';
+                    if (stepMaintain) stepMaintain.classList.add('active');
+                } else {
+                    percentLabel.textContent = '即将恢复';
+                    if (stepRestore) stepRestore.classList.add('active');
+                }
+            }
+
+            updateProgress();
+            setInterval(updateProgress, updateInterval);
+
+            // ===== Count days remaining =====
+            function updateDaysRemaining() {
+                const now = Date.now();
+                const elapsed = now - startTime;
+                const remaining = Math.max(0, totalDuration - elapsed);
+                const daysLeft = Math.ceil(remaining / (24 * 60 * 60 * 1000));
+                const badge = document.querySelector('.badge');
+                if (badge && daysLeft > 0) {
+                    badge.innerHTML = '<span class="badge-dot"></span> 域名维护中 · 预计 <strong>' + daysLeft + '</strong> 天后恢复';
+                }
+            }
+            updateDaysRemaining();
+            setInterval(updateDaysRemaining, 3600000); // update every hour
+        })();
+    </script>
+
+</body>
+</html>
